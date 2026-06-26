@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialWave</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     AUTH ROOT  (shown when logged out)
+══════════════════════════════════════════ -->
+<div id="auth-root" class="auth-page">
+
+  <!-- LOGIN -->
+  <div id="login-form-wrap" class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-mark">🌊</div>
+      <span class="logo-name">SocialWave</span>
+    </div>
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-subtitle">Sign in to your account to continue.</p>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="login-username">Username</label>
+        <input class="form-input" id="login-username" type="text"
+               placeholder="your_username" autocomplete="username" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input class="form-input" id="login-password" type="password"
+               placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+      <p id="login-error" class="form-error"></p>
+      <button class="btn btn-primary btn-full" type="submit">Sign in</button>
+    </form>
+
+    <p class="auth-switch">
+      Don't have an account?
+      <a href="#" id="switch-to-register">Create one →</a>
+    </p>
+
+    <p style="margin-top:16px; font-size:0.8rem; color:var(--text-muted); text-align:center;">
+      Demo: <strong>alice</strong> / <strong>password123</strong>
+    </p>
+  </div>
+
+  <!-- REGISTER -->
+  <div id="register-form-wrap" class="auth-card hidden">
+    <div class="auth-logo">
+      <div class="logo-mark">🌊</div>
+      <span class="logo-name">SocialWave</span>
+    </div>
+    <h1 class="auth-title">Create account</h1>
+    <p class="auth-subtitle">Join SocialWave and start sharing.</p>
+
+    <form id="register-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="reg-username">Username</label>
+        <input class="form-input" id="reg-username" type="text"
+               placeholder="cool_username" autocomplete="username" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-email">Email <span style="color:var(--text-muted)">(optional)</span></label>
+        <input class="form-input" id="reg-email" type="email"
+               placeholder="you@example.com" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-password">Password</label>
+        <input class="form-input" id="reg-password" type="password"
+               placeholder="Min. 6 characters" autocomplete="new-password" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-password-confirm">Confirm password</label>
+        <input class="form-input" id="reg-password-confirm" type="password"
+               placeholder="Same as above" autocomplete="new-password" required />
+      </div>
+      <p id="register-error" class="form-error"></p>
+      <button class="btn btn-primary btn-full" type="submit">Create account</button>
+    </form>
+
+    <p class="auth-switch">
+      Already have an account?
+      <a href="#" id="switch-to-login">Sign in →</a>
+    </p>
+  </div>
+
+</div><!-- /#auth-root -->
+
+
+<!-- ══════════════════════════════════════════
+     APP ROOT  (shown when logged in)
+══════════════════════════════════════════ -->
+<div id="app-root" class="app-shell hidden">
+
+  <!-- ── LEFT SIDEBAR ──────────────────────── -->
+  <aside class="left-sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">🌊</div>
+      <span class="logo-name">SocialWave</span>
+    </div>
+
+    <nav class="nav-items">
+      <button class="nav-item active" data-page="feed">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-page="me">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <!-- Logged-in user card -->
+    <div class="sidebar-user">
+      <div class="sidebar-user-card" id="sidebar-user-card">
+        <div class="sidebar-avatar-wrap"></div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-username">—</div>
+          <div class="sidebar-handle"></div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-sm btn-icon" title="Logout"
+                onclick="event.stopPropagation()">⇠</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CONTENT ───────────────────────── -->
+  <main class="main-content">
+
+    <!-- FEED PAGE -->
+    <div id="page-feed" class="page active">
+      <header class="feed-header">
+        <h2 class="feed-title">Home</h2>
+      </header>
+
+      <!-- Compose box -->
+      <div class="compose-box">
+        <div id="compose-avatar"></div>
+        <div class="compose-main">
+          <textarea
+            id="compose-content"
+            class="compose-textarea"
+            placeholder="What's on your mind?"
+            maxlength="2000"
+            rows="3"
+          ></textarea>
+          <div id="compose-image-preview" style="margin-top:0"></div>
+          <div class="compose-actions">
+            <div class="compose-tools">
+              <button class="compose-tool" id="attach-image-btn" title="Attach image">🖼️</button>
+              <input type="file" id="compose-image-input" accept="image/*" class="hidden" />
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="char-count" id="char-count">0/2000</span>
+              <button class="btn btn-primary btn-sm" id="post-submit-btn">Post</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feed list -->
+      <div id="feed-list"></div>
+      <div id="feed-end-sentinel" style="height:1px"></div>
+    </div><!-- /#page-feed -->
+
+    <!-- PROFILE PAGE -->
+    <div id="page-profile" class="page">
+      <header class="feed-header">
+        <button class="back-btn" id="profile-back-btn">← Back</button>
+      </header>
+
+      <div id="profile-content">
+        <div id="profile-header" class="profile-header"></div>
+      </div>
+
+      <div id="profile-posts-list"></div>
+      <div id="profile-end-sentinel" style="height:1px"></div>
+    </div><!-- /#page-profile -->
+
+  </main><!-- /.main-content -->
+
+  <!-- ── RIGHT ASIDE ────────────────────────── -->
+  <aside class="right-aside">
+    <div class="search-bar" style="position:relative">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="search-input" type="text" placeholder="Search people…" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+
+    <div class="aside-section">
+      <div class="aside-title">Who to follow</div>
+      <div id="suggestions-list">
+        <div class="loading-spinner"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </aside>
+
+</div><!-- /#app-root -->
+
+
+<!-- ══════════════════════════════════════════
+     MOBILE BOTTOM NAV
+══════════════════════════════════════════ -->
+<nav class="mobile-nav">
+  <button class="mobile-nav-item active" data-page="feed">
+    <span class="nav-icon">🏠</span>
+    <span>Home</span>
+  </button>
+  <button class="mobile-nav-item" data-page="me">
+    <span class="nav-icon">👤</span>
+    <span>Profile</span>
+  </button>
+</nav>
+
+
+<!-- ══════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════ -->
+
+<!-- Edit Post Modal -->
+<div class="modal-overlay" id="edit-post-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Edit Post</h3>
+      <button class="modal-close" id="edit-post-cancel">✕</button>
+    </div>
+    <textarea
+      id="edit-post-content"
+      class="edit-post-content"
+      maxlength="2000"
+    ></textarea>
+    <div style="display:flex;gap:10px;margin-top:16px;justify-content:flex-end;">
+      <button class="btn btn-ghost" id="edit-post-cancel-2"
+              onclick="document.getElementById('edit-post-modal').classList.remove('open');document.body.style.overflow=''">
+        Cancel
+      </button>
+      <button class="btn btn-primary" id="edit-post-save">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal-overlay" id="edit-profile-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Edit Profile</h3>
+      <button class="modal-close" id="cancel-profile-btn">✕</button>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+      <div id="avatar-preview"></div>
+      <button class="btn btn-ghost btn-sm" id="avatar-upload-btn">Change photo</button>
+      <input type="file" id="edit-avatar-input" accept="image/*" class="hidden" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Bio</label>
+      <textarea id="edit-bio" class="form-input" rows="3" maxlength="500"
+                placeholder="Tell the world about yourself…"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input id="edit-email" type="email" class="form-input" placeholder="you@example.com" />
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:6px;justify-content:flex-end;">
+      <button class="btn btn-ghost" id="cancel-profile-btn-2"
+              onclick="document.getElementById('edit-profile-modal').classList.remove('open');document.body.style.overflow=''">
+        Cancel
+      </button>
+      <button class="btn btn-primary" id="save-profile-btn">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Followers / Following Modal -->
+<div class="modal-overlay" id="followers-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="followers-modal-title">Followers</h3>
+      <button class="modal-close" id="close-followers-modal">✕</button>
+    </div>
+    <div id="followers-list" style="max-height:360px;overflow-y:auto;"></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS  (ES modules)
+══════════════════════════════════════════ -->
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>
